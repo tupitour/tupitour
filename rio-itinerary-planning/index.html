@@ -129,6 +129,7 @@ fetch('/.netlify/functions/create-itinerary-checkout',{method:'POST',headers:{'C
 .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})}).then(function(x){if(x.ok&&x.d.url){location.href=x.d.url}else{throw new Error('x')}})
 .catch(function(){btn.disabled=false;btn.textContent=old;err.textContent=L.err2;err.style.display='block'});});})();</script>
 <script src="/track.js" defer></script>
+<script>window.TT_CHAT_PILL_ONLY=1;</script>
 <script src="/tt-chat-invite.js" defer></script>
 </body>
 </html>
