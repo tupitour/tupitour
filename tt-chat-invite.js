@@ -26,6 +26,7 @@
   }
   function offset() {
     var off = 16, e = findBanner();
+    var nv = document.querySelector('nav a[data-cta]'); nv = nv && nv.parentElement; if (nv && getComputedStyle(nv).position === 'fixed' && nv.offsetHeight) off = Math.max(off, nv.offsetHeight + 12);
     if (e && e.getBoundingClientRect().top < innerHeight) off = Math.max(off, innerHeight - e.getBoundingClientRect().top + 12);
     return off + 'px';
   }
