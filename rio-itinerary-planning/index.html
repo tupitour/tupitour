@@ -80,6 +80,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn[disabled]{opac
 <main>
 <div id="okmsg" class="note" style="display:none" role="status"></div>
 <p>You are travelling on your own, but you want a plan from someone who lives here. Tell us when you arrive, what you like and who is coming. A certified local guide builds your itinerary: where to stay, what to see each day, how to get around with detailed directions and what to skip.</p>
+<div id="tt-chat-slot" style="margin:0 0 20px"></div>
 <h2>What you get</h2><ul class="chk"><li>The order of your days, day by day.</li><li>Neighbourhood and hotel suggestions.</li><li>Sights and experiences matched to your interests.</li><li>Detailed directions for getting between stops.</li><li>Options to choose from along the way.</li><li>Tips from someone who knows the city.</li></ul>
 <h2>What is not included</h2><p>No guide goes with you, and we do not make bookings, buy tickets or pay third parties. You book what you choose.</p>
 <h2>Prices (per trip, by days of planning)</h2><p>Planning for 1 day: US$ 50. For 2 days: US$ 80. For 3 days: US$ 100. More than 3 days: ask us for a quote by WhatsApp or email. Prices are for planning the days of your trip, not for days with a guide.</p>
@@ -133,7 +134,7 @@ fetch('/.netlify/functions/create-itinerary-checkout',{method:'POST',headers:{'C
 .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})}).then(function(x){if(x.ok&&x.d.url){location.href=x.d.url}else{throw new Error('x')}})
 .catch(function(){btn.disabled=false;btn.textContent=old;err.textContent=L.err2;err.style.display='block'});});})();</script>
 <script src="/track.js" defer></script>
-<script>window.TT_CHAT_PILL_ONLY=1;</script>
+<script>window.TT_CHAT_PILL_ONLY=1;window.TT_CHAT_SLOT=1;</script>
 <script src="/tt-chat-invite.js" defer></script>
 </body>
 </html>
