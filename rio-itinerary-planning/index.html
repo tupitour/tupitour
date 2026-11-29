@@ -115,16 +115,20 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn[disabled]{opac
 </main>
 <footer>© Tupi Tour · Cadastur certified · <a href="/">tupitour.com</a></footer>
 <nav class="qbar" aria-label="Contact"><a class="w" data-cta="whatsapp" href="https://wa.me/5521988042225?text=Hi!%20I%20would%20like%20a%20quote%20for%20a%20Rio%20itinerary%20of%20more%20than%203%20days." target="_blank" rel="noopener">WhatsApp</a><a data-cta="form" href="/#contact">Request</a><a data-cta="email" href="mailto:flavio@tupitour.com?subject=Itinerary%20planning%20quote">Email</a></nav>
-<script>(function(){var P={1:50,2:80,3:100},R=20,L={"lang": "en", "total": "Total", "ok": "Thank you. We are confirming your payment. You will get an email when it is confirmed. The 48-hour delivery time starts at payment confirmation.", "cancel": "Payment was cancelled. Nothing was charged. You can try again below.", "err": "Please fill in your name, email and trip details, and accept the conditions.", "err2": "We could not open the payment page. Please try again or write to us.", "busy": "Opening payment..."};
+<script>(function(){var P={1:50,2:80,3:100},R=20,L={"lang": "en", "total": "Total", "ok": "Thank you. We are confirming your payment. You will get an email when it is confirmed. Your chosen delivery time starts when the payment is confirmed.", "okp": "Payment confirmed. Your itinerary will be delivered within {H} hours of this confirmation, as a PDF by email.", "okg": "Payment confirmed. Your chosen delivery time (48 hours, or 12 hours with fast delivery) counts from this confirmation.", "cancel": "Payment was cancelled. Nothing was charged. You can try again below.", "err": "Please fill in your name, email and trip details, and accept the conditions.", "err2": "We could not open the payment page. Please try again or write to us.", "busy": "Opening payment..."};
 var f=document.getElementById('ord'),tot=document.getElementById('tot'),err=document.getElementById('err'),btn=document.getElementById('pay');
 function days(){var r=f.querySelector('input[name=days]:checked');return r?Number(r.value):1}
 function upd(){var t=P[days()]+(document.getElementById('rush').checked?R:0);tot.textContent=L.total+': US$ '+t;[].forEach.call(f.querySelectorAll('.plan label'),function(l){l.classList.toggle('on',l.querySelector('input').checked)})}
 f.addEventListener('change',upd);upd();
-var q=location.search;if(/payment=success/.test(q)){var o=document.getElementById('okmsg');o.textContent=L.ok;o.style.display='block';}else if(/payment=cancelled/.test(q)){var o2=document.getElementById('okmsg');o2.textContent=L.cancel;o2.style.display='block';}
+var q=location.search,box=document.getElementById('okmsg');
+function show(t){box.textContent=t;box.style.display='block'}
+if(/payment=success/.test(q)){show(L.ok);var m=q.match(/session_id=(cs_[A-Za-z0-9_]+)/),h=null;try{h=sessionStorage.getItem('tt_itin_h')}catch(e){}
+if(m){fetch('/.netlify/functions/checkout-status?session_id='+m[1]).then(function(r){return r.json()}).then(function(d){if(d&&d.payment_status==='paid'){show(h?L.okp.replace('{H}',h):L.okg)}}).catch(function(){})}}
+else if(/payment=cancelled/.test(q)){show(L.cancel)}
 f.addEventListener('submit',function(e){e.preventDefault();err.style.display='none';
 var v=function(n){return (f.elements[n].value||'').trim()};
 if(!v('name')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))||!v('tripDates')||!v('interests')||!f.elements.accepted.checked){err.textContent=L.err;err.style.display='block';return}
-btn.disabled=true;var old=btn.textContent;btn.textContent=L.busy;
+try{sessionStorage.setItem('tt_itin_h',document.getElementById('rush').checked?'12':'48')}catch(e){}btn.disabled=true;var old=btn.textContent;btn.textContent=L.busy;
 fetch('/.netlify/functions/create-itinerary-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L.lang,days:days(),rush:document.getElementById('rush').checked,name:v('name'),email:v('email'),tripDates:v('tripDates'),travelers:v('travelers'),interests:v('interests'),pace:v('pace'),budget:v('budget'),lodging:v('lodging'),notes:v('notes'),pdfLang:v('pdfLang'),accepted:f.elements.accepted.checked})})
 .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})}).then(function(x){if(x.ok&&x.d.url){location.href=x.d.url}else{throw new Error('x')}})
 .catch(function(){btn.disabled=false;btn.textContent=old;err.textContent=L.err2;err.style.display='block'});});})();</script>
