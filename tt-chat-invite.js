@@ -35,7 +35,7 @@
     return [].slice.call(c.querySelectorAll('*')).some(function (x) { var r = x.getBoundingClientRect(); return r.width > 250 && r.height > 300; });
   }
   function modalOpen() { var m = document.getElementById('privacyModal'); return !!(m && m.classList.contains('open')); }
-  function place() { var mo = modalOpen(); if (card) card.style.display = mo ? 'none' : ''; if (pill) pill.style.display = mo ? 'none' : ''; var o = chatIsOpen(); if (o !== wasOpen) { wasOpen = o; chatOpenLayout(o); } if (card) card.style.bottom = offset(); if (pill) pill.style.bottom = offset(); }
+  function place() { var mo = modalOpen(); if (card) card.style.display = mo ? 'none' : 'flex'; if (pill) pill.style.display = mo ? 'none' : 'flex'; var o = chatIsOpen(); if (o !== wasOpen) { wasOpen = o; chatOpenLayout(o); } if (card) card.style.bottom = offset(); if (pill) pill.style.bottom = offset(); }
   function load(src, cb, err) { var s = document.createElement('script'); s.src = src; s.charset = 'utf-8'; s.onload = cb; s.onerror = err; document.head.appendChild(s); }
   function chatOpenLayout(open) {
     var e = findBanner() || banner;
