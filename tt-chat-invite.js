@@ -37,7 +37,7 @@
     return [].slice.call(c.querySelectorAll('*')).some(function (x) { var r = x.getBoundingClientRect(); return r.width > 250 && r.height > 300; });
   }
   function modalOpen() { var m = document.getElementById('privacyModal'); return !!(m && m.classList.contains('open')); }
-  function place() { var mo = modalOpen(); if (card) card.style.display = mo ? 'none' : 'flex'; if (pill) pill.style.display = mo ? 'none' : 'flex'; var o = chatIsOpen(); if (o !== wasOpen) { wasOpen = o; chatOpenLayout(o); } if (card) card.style.bottom = offset(); if (pill) pill.style.bottom = offset(); }
+  function place() { var mo = modalOpen(); if (card) card.style.display = mo ? 'none' : 'flex'; if (pill) pill.style.display = mo ? 'none' : 'flex'; var o = chatIsOpen(); if (o !== wasOpen) { wasOpen = o; chatOpenLayout(o); } if (card) card.style.bottom = offset(); if (pill) pill.style.bottom = innerWidth < 520 ? 'calc(' + offset() + ' + 64px)' : offset(); }
   function load(src, cb, err) { var s = document.createElement('script'); s.src = src; s.charset = 'utf-8'; s.onload = cb; s.onerror = err; document.head.appendChild(s); }
   function chatOpenLayout(open) {
     var e = findBanner() || banner;
@@ -59,8 +59,8 @@
     if (pill || started) return;
     pill = document.createElement('button'); pill.type = 'button';
     pill.setAttribute('aria-label', T[1]);
-    pill.style.cssText = (window.TT_CHAT_SLOT && document.getElementById('tt-chat-slot') ? 'position:static;width:fit-content;' : 'position:fixed;left:16px;bottom:16px;') + 'z-index:2147482000;display:flex;align-items:center;gap:8px;padding:4px 16px 4px 10px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#222;font:600 14px ' + FONT + ';cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)';
-    pill.innerHTML = '<img src="' + IMG + '" alt="" style="height:' + (innerWidth < 520 ? 32 : 44) + 'px;width:auto;display:block"><span>' + T[1] + '</span>';
+    pill.style.cssText = (window.TT_CHAT_SLOT && document.getElementById('tt-chat-slot') ? 'position:static;width:fit-content;' : 'position:fixed;' + (innerWidth < 520 ? 'right:16px;' : 'left:16px;') + 'bottom:16px;') + 'z-index:2147482000;display:flex;align-items:center;gap:8px;padding:4px 16px 4px 10px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#222;font:600 14px ' + FONT + ';cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)';
+    pill.innerHTML = '<img src="' + IMG + '" alt="" style="height:' + (innerWidth < 520 && !(window.TT_CHAT_SLOT && document.getElementById('tt-chat-slot')) ? 32 : 44) + 'px;width:auto;display:block"><span>' + T[1] + '</span>';
     pill.addEventListener('click', function () { start(pill); });
     (window.TT_CHAT_SLOT && document.getElementById('tt-chat-slot') || document.body).appendChild(pill); place();
   }
