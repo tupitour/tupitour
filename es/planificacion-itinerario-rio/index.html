@@ -67,6 +67,7 @@ form.ord input[type=text],form.ord input[type=email],form.ord textarea,form.ord 
 form.ord textarea{min-height:90px}
 .tot{font-size:1.2rem;margin:1rem 0;font-weight:500}
 .chkrow{display:flex;gap:.5rem;align-items:flex-start;margin:.8rem 0}.chkrow input{margin-top:.35rem}
+.ptab{width:100%;border-collapse:collapse;margin:.6rem 0 .4rem;background:#fff;border:1px solid #e3ded3;border-radius:10px;overflow:hidden}.ptab th,.ptab td{padding:.7rem 1rem;text-align:left;border-bottom:1px solid #eee8dc}.ptab th{background:#f3efe6;font-weight:600}.ptab td+td,.ptab th+th{text-align:right;white-space:nowrap}.ptab tr:last-child td{border-bottom:0}.pnote{margin:.4rem 0 1rem}
 .note{background:#EEF6F0;border:1px solid #cfe6d5;border-radius:10px;padding:.8rem 1rem;margin:1rem 0}
 .err{color:#b00020;margin:.6rem 0;display:none}
 button.btn{border:0;cursor:pointer;font-family:inherit}button.btn[disabled]{opacity:.6}
@@ -80,10 +81,11 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn[disabled]{opac
 <main>
 <div id="okmsg" class="note" style="display:none" role="status"></div>
 <p>Viajas por tu cuenta, pero quieres un plan de alguien que vive aquí. Cuéntanos cuándo llegas, qué te gusta y quién viaja. Un guía local certificado arma tu itinerario: dónde alojarte, qué ver cada día, cómo desplazarte con instrucciones detalladas y qué dejar fuera.</p>
+<div id="tt-chat-slot" style="margin:0 0 20px"></div>
 <h2>Qué recibes</h2><ul class="chk"><li>El orden de tus días, día por día.</li><li>Sugerencias de barrios y alojamiento.</li><li>Paseos y experiencias según tus intereses.</li><li>Instrucciones detalladas para desplazarte entre cada punto.</li><li>Opciones para elegir en el camino.</li><li>Consejos de alguien que conoce la ciudad.</li></ul>
 <h2>Qué no incluye</h2><p>No hay un guía que te acompañe y no hacemos reservas, no compramos entradas ni pagamos a terceros. Tú reservas lo que elijas.</p>
-<h2>Precios (por viaje, por días de planificación)</h2><p>Planificación de 1 día: US$ 50. De 2 días: US$ 80. De 3 días: US$ 100. Más de 3 días: pide un presupuesto por WhatsApp o email. Los precios son para planificar los días de tu viaje, no para días con guía.</p>
-<h2>Plazo</h2><p>Entrega en hasta 48 horas. Para recibirlo en hasta 12 horas, suma US$ 20. El plazo cuenta desde que se confirma tu pago.</p>
+<h2>Precios (por viaje, por días de planificación)</h2><table class="ptab"><thead><tr><th>Días de planificación</th><th>Precio (US$)</th></tr></thead><tbody><tr><td>1 día</td><td>US$ 50</td></tr><tr><td>2 días</td><td>US$ 80</td></tr><tr><td>3 días</td><td>US$ 100</td></tr></tbody></table><p class="pnote">Más de 3 días: el itinerario y el plazo de entrega son bajo presupuesto, pídelo por WhatsApp o email. Los precios son para planificar los días de tu viaje, no para días con guía.</p><p class="pnote"><strong>Entrega en hasta 48 horas desde que se confirma tu pago. Para entrega en hasta 12 horas, suma US$ 20 (planes de hasta 3 días).</strong></p>
+<h2>Plazo</h2><p>Entrega en hasta 48 horas. Para recibirlo en hasta 12 horas, suma US$ 20 (planes de hasta 3 días; los más largos, bajo presupuesto). El plazo cuenta desde que se confirma tu pago.</p>
 <h2>Ajustes</h2><p>Incluye dos rondas de ajustes. Cada ronda extra cuesta US$ 15.</p>
 <h2>Cómo lo recibes</h2><p>Un PDF por email, en el idioma que pidas.</p>
 <h2>Cómo funciona</h2><ol style="margin:0 0 1rem 1.2rem"><li>Elige tu plan y completa un formulario corto: fechas, intereses, ritmo, presupuesto y quién viaja.</li><li>Paga de forma segura.</li><li>Recibe tu itinerario en PDF por email.</li></ol>
@@ -133,7 +135,7 @@ fetch('/.netlify/functions/create-itinerary-checkout',{method:'POST',headers:{'C
 .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})}).then(function(x){if(x.ok&&x.d.url){location.href=x.d.url}else{throw new Error('x')}})
 .catch(function(){btn.disabled=false;btn.textContent=old;err.textContent=L.err2;err.style.display='block'});});})();</script>
 <script src="/track.js" defer></script>
-<script>window.TT_CHAT_PILL_ONLY=1;</script>
+<script>window.TT_CHAT_PILL_ONLY=1;window.TT_CHAT_SLOT=1;</script>
 <script src="/tt-chat-invite.js" defer></script>
 </body>
 </html>
