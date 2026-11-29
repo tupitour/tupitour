@@ -78,6 +78,13 @@
     card.querySelector('[data-go]').addEventListener('click', function () { start(this); });
     document.body.appendChild(card); place();
   }
-  function add() { if (closed) showPill(); else showCard(); setInterval(place, 600); }
+  function ensureSlot() {
+    if (innerWidth >= 520 || document.getElementById('tt-chat-slot')) return;
+    var s = document.createElement('div'); s.id = 'tt-chat-slot'; s.style.cssText = 'padding:16px 16px 8px;box-sizing:border-box';
+    var m = document.querySelector('main'), h = document.querySelector('section.hero');
+    if (m) m.parentNode.insertBefore(s, m); else if (h) h.parentNode.insertBefore(s, h.nextSibling); else return;
+    window.TT_CHAT_SLOT = 1;
+  }
+  function add() { ensureSlot(); if (closed) showPill(); else showCard(); setInterval(place, 600); }
   if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 })();
