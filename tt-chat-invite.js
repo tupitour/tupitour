@@ -59,10 +59,10 @@
     if (pill || started) return;
     pill = document.createElement('button'); pill.type = 'button';
     pill.setAttribute('aria-label', T[1]);
-    pill.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:2147482000;display:flex;align-items:center;gap:8px;padding:4px 16px 4px 10px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#222;font:600 14px ' + FONT + ';cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)';
+    pill.style.cssText = (window.TT_CHAT_SLOT && document.getElementById('tt-chat-slot') ? 'position:static;width:fit-content;' : 'position:fixed;left:16px;bottom:16px;') + 'z-index:2147482000;display:flex;align-items:center;gap:8px;padding:4px 16px 4px 10px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#222;font:600 14px ' + FONT + ';cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)';
     pill.innerHTML = '<img src="' + IMG + '" alt="" style="height:44px;width:auto;display:block"><span>' + T[1] + '</span>';
     pill.addEventListener('click', function () { start(pill); });
-    document.body.appendChild(pill); place();
+    (window.TT_CHAT_SLOT && document.getElementById('tt-chat-slot') || document.body).appendChild(pill); place();
   }
   function close() { try { localStorage.setItem(KEY, '1'); } catch (e) {} if (card) card.remove(); card = null; showPill(); }
   function showCard() {
