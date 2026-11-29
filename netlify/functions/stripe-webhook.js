@@ -563,14 +563,16 @@ exports.handler = async (event) => {
   if (session.metadata && session.metadata.product === 'itinerary') {
     const m = session.metadata;
     const es = m.lang === 'es';
+    const nm = m.guest_name || clientName;
+    const hrs = m.rush === 'yes' ? '12' : '48';
     const total = Number(m.total_usd) || (session.amount_total ? session.amount_total / 100 : 0);
     const planTxt = es ? ('Planificación de itinerario en Río, ' + m.days + (m.days === '1' ? ' día' : ' días')) : ('Rio itinerary planning, ' + m.days + (m.days === '1' ? ' day' : ' days'));
     const rushTxt = m.rush === 'yes' ? (es ? 'Entrega rápida (hasta 12 horas): USD 20' : 'Fast delivery (within 12 hours): USD 20') : (es ? 'Entrega en hasta 48 horas' : 'Delivery within 48 hours');
     const wrap = function (inner) { return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;color:#111;line-height:1.5">' + inner + '</div>'; };
     const clientHtml = wrap(
       '<h2 style="margin:0 0 12px">' + (es ? 'Pago confirmado' : 'Payment confirmed') + '</h2>' +
-      '<p>' + (es ? 'Hola ' : 'Hi ') + esc(clientName) + ',</p>' +
-      '<p>' + (es ? 'Recibimos tu pago. Tu itinerario se entrega por email en PDF, en hasta 48 horas desde la confirmación del pago (hasta 12 horas si elegiste entrega rápida).' : 'We received your payment. Your itinerary is delivered by email as a PDF within 48 hours of payment confirmation (within 12 hours if you chose fast delivery).') + '</p>' +
+      '<p>' + (es ? 'Hola ' : 'Hi ') + esc(nm) + ',</p>' +
+      '<p>' + (es ? 'Recibimos tu pago. Tu itinerario se entrega por email en PDF en hasta ' + hrs + ' horas desde la confirmación del pago.' : 'We received your payment. Your itinerary is delivered by email as a PDF within ' + hrs + ' hours of payment confirmation.') + '</p>' +
       '<p><b>' + esc(planTxt) + '</b><br>' + esc(rushTxt) + '<br>' + (es ? 'Total pagado: ' : 'Total paid: ') + 'USD ' + total.toFixed(2) + '</p>' +
       '<p>' + (es ? 'Idioma del PDF: ' : 'PDF language: ') + esc(m.pdf_lang || '') + '</p>' +
       '<p>' + (es ? 'Si necesitas cambiar algo de lo que nos contaste, responde a este email.' : 'If you need to change anything you told us, reply to this email.') + '</p>' +
@@ -578,7 +580,7 @@ exports.handler = async (event) => {
     const adminHtml = wrap(
       '<h2 style="margin:0 0 12px">New itinerary order (paid)</h2>' +
       '<p><b>' + esc(planTxt) + '</b><br>' + esc(rushTxt) + '<br>Total USD ' + total.toFixed(2) + '</p>' +
-      '<p>Client: ' + esc(clientName) + ' &lt;' + esc(clientEmail || '') + '&gt;<br>Site language: ' + esc(m.lang || '') + ' | PDF language: ' + esc(m.pdf_lang || '') + '</p>' +
+      '<p>Client: ' + esc(nm) + ' &lt;' + esc(clientEmail || '') + '&gt;<br>Site language: ' + esc(m.lang || '') + ' | PDF language: ' + esc(m.pdf_lang || '') + '</p>' +
       '<p><b>Briefing</b><br>Trip dates: ' + esc(m.trip_dates || '') + '<br>Travelers: ' + esc(m.travelers || '') + '<br>Interests: ' + esc(m.interests || '') + '<br>Pace: ' + esc(m.pace || '') + '<br>Budget: ' + esc(m.budget || '') + '<br>Lodging: ' + esc(m.lodging || '') + '<br>Notes: ' + esc(m.notes || '') + '</p>' +
       '<p>Delivery clock starts at payment confirmation. Stripe session ' + esc(session.id) + '</p>');
     const itErrors = [];
@@ -586,7 +588,7 @@ exports.handler = async (event) => {
       const ra = await send('receipt', { from: `Tupi Tour <${FROM_EMAIL}>`, to: clientEmail, replyTo: ADMIN_EMAIL, subject: es ? 'Pago confirmado: tu itinerario en Río' : 'Payment confirmed: your Rio itinerary', html: clientHtml });
       if (!ra.ok) { console.error('Itinerary receipt not sent:', ra.why); itErrors.push('client_receipt_failed'); }
     }
-    const rb = await send('admin', { from: `Tupi Tour Bookings <${FROM_EMAIL}>`, to: ADMIN_EMAIL, replyTo: clientEmail || ADMIN_EMAIL, subject: 'New itinerary order: ' + planTxt + ' - ' + clientName, html: adminHtml });
+    const rb = await send('admin', { from: `Tupi Tour Bookings <${FROM_EMAIL}>`, to: ADMIN_EMAIL, replyTo: clientEmail || ADMIN_EMAIL, subject: 'New itinerary order: ' + planTxt + ' - ' + nm, html: adminHtml });
     if (!rb.ok) { console.error('Itinerary admin notice not sent:', rb.why); itErrors.push('admin_notification_failed'); }
     if (itErrors.length) return { statusCode: 500, body: JSON.stringify({ received: true, session_id: session.id, errors: itErrors, retry: true }) };
     return { statusCode: 200, body: JSON.stringify({ received: true, session_id: session.id, product: 'itinerary', skipped: skipped.length ? skipped : undefined }) };
