@@ -80,7 +80,7 @@
     document.body.appendChild(card); place();
   }
   function ensureSlot() {
-    if (innerWidth >= 520 || document.getElementById('tt-chat-slot')) return;
+    if (innerWidth >= 1280 || document.getElementById('tt-chat-slot')) return;
     var s = document.createElement('div'); s.id = 'tt-chat-slot'; s.style.cssText = 'padding:16px 16px 8px;box-sizing:border-box';
     var m = document.querySelector('main'), h = document.querySelector('section.hero');
     if (m) m.parentNode.insertBefore(s, m); else if (h) h.parentNode.insertBefore(s, h.nextSibling); else return;
