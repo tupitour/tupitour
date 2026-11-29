@@ -25,7 +25,7 @@ exports.handler = async function (event) {
   const email = clean(b.email, 200);
   if (!name || !isEmail(email)) return { statusCode: 400, body: JSON.stringify({ error: 'Name and a valid email are required' }) };
   if (b.accepted !== true) return { statusCode: 400, body: JSON.stringify({ error: 'Terms must be accepted' }) };
-  const pdfLang = ['en', 'es', 'pt'].indexOf(b.pdfLang) >= 0 ? b.pdfLang : lang;
+  const pdfLang = clean(b.pdfLang, 60) || (lang === 'es' ? 'Español' : 'English');
 
   const es = lang === 'es';
   const lineItems = [{
