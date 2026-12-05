@@ -90,13 +90,32 @@
     if (open && e) { banner = e; e.setAttribute('data-tt-z', e.style.zIndex || ''); e.style.zIndex = '1'; }
     else if (!open && banner) { banner.style.zIndex = banner.getAttribute('data-tt-z') || ''; }
   }
+  var NT = {
+    pt: ['Abrindo o chat...', 'O chat está demorando. Fale conosco pelo WhatsApp:', 'Abrir WhatsApp'],
+    es: ['Abriendo el chat...', 'El chat está tardando. Escríbenos por WhatsApp:', 'Abrir WhatsApp'],
+    en: ['Opening the chat...', 'The chat is taking a while. Message us on WhatsApp:', 'Open WhatsApp']
+  };
+  var N = NT[l] || NT.en, note = null, noteTimer = null;
+  function noteRemove() { if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; } if (note) { note.remove(); note = null; } }
+  function noteShow(slow) {
+    if (!fab) return;
+    if (!note) { note = document.createElement('div'); note.id = 'tt-note'; note.setAttribute('role', 'status'); document.body.appendChild(note); }
+    var r = fab.getBoundingClientRect(), bot = Math.max(8, innerHeight - r.top + 8);
+    note.style.cssText = 'position:fixed;z-index:2147482001;right:12px;bottom:' + bot + 'px;max-width:min(280px,calc(100vw - 24px));background:#fff;color:#222;border:1px solid #e3e0d8;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:10px 12px;font:14px/1.4 ' + FONT;
+    note.innerHTML = slow
+      ? '<span style="display:block;font-size:13px;margin-bottom:6px">' + N[1] + '</span><a href="https://wa.me/5521988042225" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:8px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none">' + N[2] + '</a>'
+      : '<strong>' + N[0] + '</strong>';
+  }
   function start(btn) {
     if (started) { if (window.botpress && window.botpress.open) window.botpress.open(); return; }
-    function fail() { if (btn) btn.disabled = false; }
+    function fail() { if (btn) btn.disabled = false; noteShow(true); }
     if (btn) btn.disabled = true;
+    noteShow(false);
+    if (noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () { noteTimer = null; if (!started) { noteShow(true); if (btn) btn.disabled = false; } }, 15000);
     load(INJECT, function () {
       if (window.botpress && window.botpress.on) {
-        window.botpress.on('webchat:initialized', function () { started = true; window.botpress.open(); if (fab) { fab.remove(); fab = null; } });
+        window.botpress.on('webchat:initialized', function () { started = true; noteRemove(); window.botpress.open(); if (fab) { fab.remove(); fab = null; } });
       }
       load(CONFIG, function () {}, fail);
     }, fail);
