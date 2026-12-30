@@ -2513,7 +2513,7 @@ function updateCart() {
     if (item.group) html += '<div class="cart-item-price">' + item.group + ' ' + (item.group === '1' ? 'persona' : 'personas') + '</div>';
 
     // Payment label
-    html += '<div class="cart-item-price" style="margin-top:0.25rem;font-weight:500;color:var(--dark);">' + (item.priceLabelDisplay || item.priceLabel) + '</div>';
+    html += '<div class="cart-item-price" style="margin-top:0.25rem;font-weight:500;color:var(--dark);">' + (item.priceLabelDisplay || esTxt(item.priceLabel)) + '</div>';
 
     html += '</div>';
     html += '<button class="cart-item-remove" onclick="removeFromCart(' + idx + ')">✕</button>';
