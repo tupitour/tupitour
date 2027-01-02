@@ -19,21 +19,34 @@ const TOUR_PRICES = {
   'Pantanal Carioca': 150,
   'Pequena \u00c1frica': 230,
   'Favela Tour \u2014 Rocinha': 230,
-  'Rafting': 250,
+  'Rafting': 265,
+  'Snorkeling Boat at Tijucas Islands': 125,
+  'Hidden Urban Trail and Morro da Urca': 115,
+  'Pedra Bonita': 115,
   'Petr\u00f3polis': 380
 };
 // Per-group price list of the site's tour panel (1 to 4 people). The deposit stays USD 30 x days;
 // the full payment keeps the 10% discount on the price of the chosen group size.
 const GROUP_PRICES = {
-  'Pantanal Carioca': { 1: 150, 2: 180, 3: 190, 4: 200 },
-  'Rafting': { 1: 250, 2: 270, 3: 410, 4: 430 }
+  'Pantanal Carioca': { 1: 150, 2: 180, 3: 190, 4: 200 }
 };
-// Tour price for the group size of an item (null when the tour has a per-group list and the size is not 1 to 4).
+// Tours priced per person, by size of the group: the base price of a booking is
+// the per-person price for that size times the number of people.
+const PER_PERSON_PRICES = {
+  'Snorkeling Boat at Tijucas Islands': { 1: 125, 2: 80, 3: 70, 4: 70 },
+  'Rafting': { 1: 265, 2: 140, 3: 140, 4: 115 },
+  'Hidden Urban Trail and Morro da Urca': { 1: 115, 2: 95, 3: 80, 4: 65 },
+  'Pedra Bonita': { 1: 115, 2: 95, 3: 80, 4: 65 }
+};
+// Tour price for the group size of an item (null when the tour is priced by group or person and the size is not 1 to 4).
 function basePriceFor(name, group) {
+  const perPerson = PER_PERSON_PRICES[name];
   const list = GROUP_PRICES[name];
-  if (!list) return TOUR_PRICES[name];
+  if (!perPerson && !list) return TOUR_PRICES[name];
   const n = /^[1-4]$/.test(String(group)) ? Number(group) : 0;
-  return n ? list[n] : null;
+  if (!n) return null;
+  if (perPerson) return perPerson[n] * n;
+  return list[n];
 }
 const MULTI_DAY_TOURS = {
   'City Tour Rio \u2014 3 days': 3,
@@ -61,6 +74,29 @@ function validateAges(item) {
   if (!g || !Number.isInteger(item.under21) || !Number.isInteger(item.over60)) return 'Invalid age ranges';
   if (item.under21 < 0 || item.over60 < 0 || item.under21 + item.over60 > g) return 'Invalid age ranges';
   return null;
+}
+
+// Card payments are only accepted for tours at least 30 days ahead (owner's rule, 02/01/2027):
+// closer dates are paid by Wise, Revolut or international transfer to avoid chargebacks.
+const CARD_MIN_DAYS = 30;
+function daysUntilDate(ds) {
+  if (typeof ds !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ds)) return null;
+  const now = new Date();
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const p = ds.split('-');
+  const d = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  return Math.round((d - today) / 86400000);
+}
+function hasNearDate(items) {
+  for (const item of items) {
+    const raw = String((item && item.date) || '');
+    if (!raw || raw === 'Flexible dates (TBC)') continue;
+    for (const part of raw.split(',')) {
+      const n = daysUntilDate(part.trim());
+      if (n !== null && n < CARD_MIN_DAYS) return true;
+    }
+  }
+  return false;
 }
 
 function validateItems(items) {
@@ -130,6 +166,10 @@ exports.handler = async function(event) {
   const priceError = validateItems(items);
   if (priceError) {
     return { statusCode: 400, body: JSON.stringify({ error: priceError }) };
+  }
+
+  if (hasNearDate(items)) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'within30' }) };
   }
 
 
