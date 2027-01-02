@@ -1746,6 +1746,34 @@ body:has(> div[style*="2147483000"]) .cart-panel { bottom: 80px; }
       <div class="tour-price">USD 230 <span>por grupo</span></div>
       <div class="tour-arrow" onclick="openTour('Favela Tour — Rocinha')" style="cursor:pointer">→</div>
     </div>
+    <div class="tour-card" onclick="openTour('Snorkeling Boat at Tijucas Islands')">
+      <div class="tour-cat">Aventura</div>
+      <div class="tour-name" onclick="openTour('Snorkeling Boat at Tijucas Islands')" style="cursor:pointer">Barco con snorkel, islas Tijucas</div>
+      <div class="tour-meta">3 horas · 1 a 4 personas · precio por persona</div>
+      <div class="tour-price">Desde US$ 70 <span>por persona</span></div>
+      <div class="tour-arrow" onclick="openTour('Snorkeling Boat at Tijucas Islands')" style="cursor:pointer">→</div>
+    </div>
+    <div class="tour-card" onclick="openTour('Rafting')">
+      <div class="tour-cat">Aventura</div>
+      <div class="tour-name" onclick="openTour('Rafting')" style="cursor:pointer">Rafting</div>
+      <div class="tour-meta">8 horas · 1 a 4 personas · precio por persona</div>
+      <div class="tour-price">Desde US$ 115 <span>por persona</span></div>
+      <div class="tour-arrow" onclick="openTour('Rafting')" style="cursor:pointer">→</div>
+    </div>
+    <div class="tour-card" onclick="openTour('Hidden Urban Trail and Morro da Urca')">
+      <div class="tour-cat">Aventura</div>
+      <div class="tour-name" onclick="openTour('Hidden Urban Trail and Morro da Urca')" style="cursor:pointer">Sendero urbano oculto y Morro da Urca</div>
+      <div class="tour-meta">5 horas · 1 a 4 personas · precio por persona</div>
+      <div class="tour-price">Desde US$ 65 <span>por persona</span></div>
+      <div class="tour-arrow" onclick="openTour('Hidden Urban Trail and Morro da Urca')" style="cursor:pointer">→</div>
+    </div>
+    <div class="tour-card" onclick="openTour('Pedra Bonita')">
+      <div class="tour-cat">Aventura</div>
+      <div class="tour-name" onclick="openTour('Pedra Bonita')" style="cursor:pointer">Pedra Bonita</div>
+      <div class="tour-meta">5 horas · 1 a 4 personas · precio por persona</div>
+      <div class="tour-price">Desde US$ 65 <span>por persona</span></div>
+      <div class="tour-arrow" onclick="openTour('Pedra Bonita')" style="cursor:pointer">→</div>
+    </div>
     <div class="tour-card" onclick="openTour('Paragliding')">
       <div class="tour-cat">Aventura</div>
       <div class="tour-name" onclick="openTour('Paragliding')" style="cursor:pointer">Parapente · Ala Delta</div>
@@ -1811,6 +1839,7 @@ body:has(> div[style*="2147483000"]) .cart-panel { bottom: 80px; }
       <div class="tour-arrow" onclick="openTour('Personalize Your Tour in Rio')" style="cursor:pointer">→</div>
     </div>
   </div>
+  <p style="text-align:center;margin-top:1.8rem;font-size:1.02rem;"><a href="/es/rio-adventure-tours/" style="color:var(--green);font-weight:500;text-decoration:none;">Aventuras al aire libre: senderismo, rafting, snorkel y m&aacute;s &rarr;</a></p>
 </section>
 
 <section class="destinations" id="destinations">
@@ -1999,6 +2028,7 @@ body:has(> div[style*="2147483000"]) .cart-panel { bottom: 80px; }
     <li><a href="/es/food-tour-rio/">Food Tour Río</a></li>
     <li><a href="/es/private-city-tour-rio/">City Tour Privado</a></li>
     <li><a href="/es/rio-shore-excursions/">Cruceros</a></li>
+    <li><a href="/es/rio-adventure-tours/">Aventura y aire libre</a></li>
     <li><a href="../">English</a></li>
     <li><a href="#about">Nosotros</a></li>
     <li><a href="#contact">Contacto</a></li>
@@ -2094,12 +2124,37 @@ const tours = {
     excludes:["Hotel pick-up (available for USD 40/person)","Comida y bebidas"],
     notes:"Parapente o ala delta, tú eliges · Peso máximo: 140 kg · Edad mínima: 14 años · Sujeto al clima"
   },
+  "Snorkeling Boat at Tijucas Islands": {
+    type:"cart", price:125, priceLabel:"USD 125 / 80 / 70 por persona", duration:"3 hours", group:"1 to 4 personas",
+    desc:"Tres horas en el agua frente a Barra da Tijuca. Rodeamos las islas Tijucas en lancha, paramos para hacer snorkel en agua calma, caminamos un tramo corto en una de las islas y volvemos por los canales de Barra, donde suelen verse caimanes y capibaras en la orilla. Salida a las 9 h. El transporte hasta el puerto no está incluido.",
+    includes:["Guía certificado","Lancha y combustible","Máscara de snorkel","Equipo de seguridad"],
+    excludes:["Transporte hasta el puerto","Comida y bebidas"],
+    notes:"Salida a las 9 h · Transporte hasta el puerto no incluido · Los avistamientos no están garantizados",
+    pricing:["1 persona: USD 125","2 personas: USD 80 por persona","3 personas: USD 70 por persona","4 personas: USD 70 por persona"]
+  },
   "Rafting": {
-    type:"cart", price:250, priceLabel:"USD 250-430 per group", duration:"8 hours", group:"1 to 4 personas",
-    desc:"A full day of whitewater adventure about 2 hours from Rio. 30-minute safety briefing by certified professionals, then straight into the river. Perfect for all levels — first-timers welcome.",
-    includes:["Certified guide","Round-trip transportation from Rio","Rafting fee","Safety gear and equipment"],
+    type:"cart", price:265, priceLabel:"USD 265 / 140 / 115 por persona", duration:"8 hours", group:"1 to 4 personas",
+    desc:"Un día completo de aguas bravas a unas dos horas de Río. Instructores certificados dan una charla de seguridad de 30 minutos y después pasas alrededor de 1h30 en el río, en rápidos de clase II a IV. No hace falta experiencia: cada semana vienen personas que lo hacen por primera vez. El nivel del río cambia con la lluvia, así que el tramo exacto se confirma el día anterior.",
+    includes:["Guía certificado","Transporte ida y vuelta desde Río","Tasas del río","Equipo de seguridad"],
     excludes:["Comida y bebidas","Souvenirs"],
-    pricing:["USD 250 — 1 persona","USD 270 — 2 personas","USD 410 — 3 personas","USD 430 — 4 personas"]
+    notes:"Salida a las 7:30 h con recogida en el hotel · Rápidos de clase II a IV · No hace falta experiencia",
+    pricing:["1 persona: USD 265","2 o 3 personas: USD 140 por persona","4 personas: USD 115 por persona"]
+  },
+  "Hidden Urban Trail and Morro da Urca": {
+    type:"cart", price:115, priceLabel:"USD 115 / 95 / 80 / 65 por persona", duration:"5 hours", group:"1 to 4 personas",
+    desc:"Un sendero escondido en medio de la ciudad, donde aparecen esculturas entre los árboles y la vista se abre sobre la laguna, seguido del sendero del Morro da Urca, la primera montaña del Pan de Azúcar, con la bahía y la ciudad abajo. Al final, el baño en la playa Vermelha es opcional y depende del mar.",
+    includes:["Guía certificado"],
+    excludes:["Comida y bebidas","Teleférico del Pan de Azúcar"],
+    notes:"Tramos empinados · Recogida confirmada al reservar · Baño opcional en la playa Vermelha",
+    pricing:["1 persona: USD 115","2 personas: USD 95 por persona","3 personas: USD 80 por persona","4 personas: USD 65 por persona"]
+  },
+  "Pedra Bonita": {
+    type:"cart", price:115, priceLabel:"USD 115 / 95 / 80 / 65 por persona", duration:"5 hours", group:"1 to 4 personas",
+    desc:"Entramos al Parque Nacional de Tijuca y caminamos un sendero corto y empinado hasta la cima de Pedra Bonita, con la costa de São Conrado y la selva abajo. Junto a la cima está la rampa desde donde despegan el ala delta y el parapente. A la vuelta paramos en Cascatinha Taunay para bañarnos en la cascada, y después en Mesa do Imperador y Vista Chinesa.",
+    includes:["Guía certificado","Transporte desde tu hotel y vuelta"],
+    excludes:["Comida y bebidas"],
+    notes:"Salida a las 8 h con recogida en el hotel · Entrada al parque gratuita · Vista Chinesa queda fuera los fines de semana y feriados",
+    pricing:["1 persona: USD 115","2 personas: USD 95 por persona","3 personas: USD 80 por persona","4 personas: USD 65 por persona"]
   },
   "Hawaiian Outrigger Canoe": {
     type:"contact", duration:"3 hours", group:"Min 2 personas",
@@ -2264,6 +2319,10 @@ var TOUR_PHOTOS = {
   "Match Day Experience": { srcs:["../imgs/maracana-stadium-night-flamengo-match-rio.jpg","../imgs/flamengo-fans-maracana-full-stadium-rio.jpg","../imgs/flamengo-fans-flags-smoke-maracana-rio-de-janeiro.jpg","../imgs/maracana-fluminense-fans-flag-rio-de-janeiro.jpg","../imgs/fluminense-fans-mosaic-smoke-maracana-rio.jpg","../imgs/botafogo-fans-mosaic-nilton-santos-stadium-rio.jpg","../imgs/botafogo-fans-classic-mosaic-engenhao-rio.jpg","../imgs/sao-januario-stadium-vasco-fans-fireworks-rio.jpg"], alts:["Maracanã stadium night Flamengo match Rio de Janeiro","Flamengo fans Maracanã full stadium Rio de Janeiro","Flamengo fans flags smoke Maracanã Rio de Janeiro","Maracanã Fluminense fans flag Rio de Janeiro","Fluminense fans mosaic smoke Maracanã Rio","Botafogo fans mosaic Nilton Santos stadium Rio","Botafogo fans classic mosaic Engenhão Rio","São Januário stadium Vasco fans fireworks Rio"] },
   "Petrópolis": { srcs:["../imgs/imperial-museum-petropolis-facade-rio-de-janeiro.jpg","../imgs/imperial-museum-petropolis-night-lights-brazil.jpg","../imgs/imperial-museum-petropolis-red-facade-brazil.jpg","../imgs/crystal-palace-petropolis-rio-de-janeiro-state.jpg","../imgs/petropolis-cathedral-sao-pedro-alcantara-brazil.jpg","../imgs/petropolis-cathedral-tower-view-rio-de-janeiro-state.jpg","../imgs/petropolis-canal-cathedral-view-rio-de-janeiro-state.jpg","../imgs/petropolis-historic-palace-yellow-rio-de-janeiro.jpg","../imgs/quitandinha-palace-hotel-petropolis-brazil.jpg"], alts:["Imperial Museum Petrópolis facade Rio de Janeiro","Imperial Museum Petrópolis night lights Brazil","Imperial Museum Petrópolis red facade Brazil","Crystal Palace Petrópolis Rio de Janeiro state","Petrópolis Cathedral São Pedro de Alcântara Brazil","Petrópolis cathedral tower view Rio de Janeiro state","Petrópolis canal cathedral view Rio de Janeiro state","Petrópolis historic yellow palace Rio de Janeiro","Quitandinha Palace Hotel Petrópolis Brazil"] },
   "Private Transfer": { srcs:["../imgs/christ-redeemer-close-up-rio-de-janeiro.jpg","../imgs/botafogo-bay-sunset-christ-redeemer-silhouette.jpg","/.netlify/images?url=/imgs/christ-redeemer-aerial-view-rio-de-janeiro.jpg&w=1600","/.netlify/images?url=/imgs/copacabana-boardwalk-aerial-mosaic-rio.jpg&w=1600","/.netlify/images?url=/imgs/sugar-loaf-mountain-sunrise-fog-rio-de-janeiro.jpg&w=1600","/.netlify/images?url=/imgs/theatro-municipal-aerial-view-rio-de-janeiro.jpg&w=1600","../imgs/real-gabinete-portugues-leitura-interior-rio.jpg"], alts:["Christ the Redeemer close up blue sky Rio de Janeiro","Botafogo Bay sunset Christ the Redeemer silhouette Rio de Janeiro","Christ the Redeemer aerial view Corcovado Rio de Janeiro","Copacabana boardwalk mosaic aerial view Rio de Janeiro","Sugar Loaf mountain sunrise fog Rio de Janeiro","Theatro Municipal aerial view Rio de Janeiro","Real Gabinete Portugues de Leitura interior Rio de Janeiro"] },
+  "Snorkeling Boat at Tijucas Islands": { srcs:["imgs/eco-boat-tour-pantanal-carioca-barra-da-tijuca-rio.jpg","imgs/capybara-family-pantanal-carioca-rio-de-janeiro.jpg","imgs/caiman-hunting-fish-pantanal-carioca-rio-de-janeiro.jpg"], alts:["Lancha en el agua de Barra da Tijuca","Familia de capibaras en la orilla de Barra da Tijuca","Caimán pescando en el agua de Barra da Tijuca"] },
+  "Rafting": { srcs:["imgs/whitewater-rafting-rapids-river.jpg"], alts:["Rafting en rápidos de clase II a IV"] },
+  "Hidden Urban Trail and Morro da Urca": { srcs:["imgs/sugar-loaf-mountain-sunrise-fog-rio-de-janeiro.jpg","imgs/tijuca-forest-path-christ-redeemer-sunrise-golden-light-rio.jpg","imgs/botafogo-bay-sailboats-christ-redeemer-sunset-rio.jpg"], alts:["Morro da Urca y Pan de Azúcar en la niebla de la mañana","Sendero en la selva con el Cristo Redentor al fondo","Bahía de Botafogo con veleros al atardecer"] },
+  "Pedra Bonita": { srcs:["imgs/hang-gliding-launch-pedra-bonita-panoramic-rio.jpg","imgs/hang-gliding-takeoff-pedra-bonita-rio-de-janeiro.jpg","imgs/taunay-waterfall-tijuca-forest-rio-de-janeiro.jpg"], alts:["Rampa de vuelo libre en Pedra Bonita sobre la costa de Río","Ala delta despegando de Pedra Bonita","Cascada Cascatinha Taunay en el Bosque de Tijuca"] },
 };
 
 function esTxt(s){return String(s||'').replace('per group / per day','por grupo / por día').replace('per group','por grupo').replace('Up to','Hasta').replace('1 to 4','1 a 4').replace('Per persona','Por persona').replace('hours/day','horas/día').replace(' days',' días').replace('hours','horas').replace('hour','hora').replace('Any size','Cualquier tamaño').replace('Any tour','Cualquier tour').replace('You decide','Tú decides').replace('Depends on destination','Según el destino').replace('Full day or overnight','Día completo o con pernocte').replace('Varies by fixture','Según el partido').replace('(Rio) or','(Río) o').replace('5 or more','5 o más');}
@@ -2405,7 +2464,9 @@ function getPanelIcon(name) {
     "Pantanal Carioca":"🚤","Favela Tour — Rocinha":"🏘","Sunrise Tour":"🌅",
     "Paragliding":"🪂","Hawaiian Outrigger Canoe":"🛶","Diving":"🤿",
     "Match Day Experience":"⚽","Petrópolis":"🏰","Ilha Grande · Búzios · Paraty":"⛵",
-    "Private Transfer":"🚗","Group Tours — 5+ personas":"👥","Personalize Your Tour in Rio":"✨"
+    "Private Transfer":"🚗","Group Tours — 5+ personas":"👥","Personalize Your Tour in Rio":"✨",
+    "Snorkeling Boat at Tijucas Islands":"🚤","Rafting":"🌊",
+    "Hidden Urban Trail and Morro da Urca":"🥾","Pedra Bonita":"🪂"
   };
   return icons[name] || "🌎";
 }
@@ -2463,6 +2524,7 @@ function removeFromCart(idx) {
 }
 
 function updateCart() {
+  setTimeout(applyCartPaymentRule, 0);
   var badge = document.getElementById('cartBadge');
   var items = document.getElementById('cartItems');
   var total = document.getElementById('cartTotal');
@@ -2621,6 +2683,11 @@ function sendConfirmationEmail(method) {
 
 async function checkout() {
   if (!cart.length) return;
+  if (cartHasNearDate()) {
+    applyCartPaymentRule();
+    alert('El pago con tarjeta no está disponible para tours a menos de 30 días. Paga con Wise o Revolut.');
+    return;
+  }
 
   var btn = document.querySelector('#checkoutOptions .btn-checkout');
   if (btn) { btn.disabled = true; btn.textContent = 'Procesando…'; }
@@ -2663,6 +2730,9 @@ async function checkout() {
   .then(function(data) {
     if (data.url) {
       window.location.href = data.url;
+    } else if (data.error === 'within30') {
+      applyCartPaymentRule();
+      alert('El pago con tarjeta no está disponible para tours a menos de 30 días. Paga con Wise o Revolut.');
     } else {
       alert('Payment error: ' + (data.error || 'Unknown error. Please try Wise or Revolut.'));
       if (btn) { btn.disabled = false; btn.textContent = 'Pagar con tarjeta'; }
@@ -2675,6 +2745,7 @@ async function checkout() {
 }
 
 function openWiseInfo() {
+  notifyOfflineLead('Wise');
   var el = document.getElementById('wiseInfo');
   if (el) {
     var isHidden = el.style.display === 'none' || el.style.display === '';
@@ -2683,6 +2754,7 @@ function openWiseInfo() {
 }
 
 function openRevolutInfo() {
+  notifyOfflineLead('Revolut');
   var el = document.getElementById('revolutInfo');
   if (el) {
     var isHidden = el.style.display === 'none' || el.style.display === '';
@@ -2836,8 +2908,14 @@ var MULTI_DAY_TOURS = {
 
 // Tours priced by group size (1 to 4 people). Other tours use one price per group.
 var GROUP_PRICES = {
-  'Pantanal Carioca': [150, 180, 190, 200],
-  'Rafting': [250, 270, 410, 430]
+  'Pantanal Carioca': [150, 180, 190, 200]
+};
+// Tours priced per person, by size of the group: total = per-person price x people.
+var PER_PERSON_PRICES = {
+  'Snorkeling Boat at Tijucas Islands': [125, 80, 70, 70],
+  'Rafting': [265, 140, 140, 115],
+  'Hidden Urban Trail and Morro da Urca': [115, 95, 80, 65],
+  'Pedra Bonita': [115, 95, 80, 65]
 };
 
 function selectedGroupSize() {
@@ -2847,26 +2925,88 @@ function selectedGroupSize() {
 }
 
 function tourUnitPrice(name, g) {
+  var n = (g >= 1 && g <= 4) ? g : 1;
+  var pp = PER_PERSON_PRICES[name];
+  if (pp) return pp[n - 1] * n;
   var gp = GROUP_PRICES[name];
-  if (gp) return gp[((g >= 1 && g <= 4) ? g : 1) - 1];
+  if (gp) return gp[n - 1];
   var t = tours[name];
   return t ? (t.price || 0) : 0;
+}
+
+// El pago con tarjeta solo se acepta para tours a 30 días o más (regla antifraude, 02/01/2027).
+var CARD_MIN_DAYS = 30;
+function daysUntilDate(ds) {
+  if (!ds || !/^\d{4}-\d{2}-\d{2}$/.test(ds)) return null;
+  var now = new Date();
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var p = ds.split('-');
+  var d = Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  return Math.round((d - today) / 86400000);
+}
+function itemIsNear(item) {
+  var raw = String(item && item.date || '');
+  if (!raw || raw === 'Flexible dates (TBC)') return false;
+  var parts = raw.split(',');
+  for (var i = 0; i < parts.length; i++) {
+    var n = daysUntilDate(parts[i].trim());
+    if (n !== null && n < CARD_MIN_DAYS) return true;
+  }
+  return false;
+}
+function cartHasNearDate() {
+  for (var i = 0; i < cart.length; i++) { if (itemIsNear(cart[i])) return true; }
+  return false;
+}
+// Avisa a Tupi Tour (mismo canal que el formulario) cuando una reserva cercana se paga
+// por Wise, Revolut o transferencia en lugar del checkout con tarjeta.
+var offlineLeadSent = false;
+function notifyOfflineLead(channel) {
+  if (offlineLeadSent || !cart.length) return;
+  offlineLeadSent = true;
+  var guest = cart[0] || {};
+  var lines = cart.map(function(i) {
+    return '- ' + i.name + ' | ' + (i.date || '') + ' | ' + (i.time || '') + ' | ' + (i.group || '') + ' pax | USD ' + i.price + ' | ' + (i.paymentType || '');
+  }).join('\n');
+  var total = cart.reduce(function(s, i) { return s + i.price; }, 0);
+  var body = 'PAGO OFFLINE (tour a menos de 30 dias, sin tarjeta)\nCanal elegido: ' + channel + '\nCliente: ' + (guest.guestName || '') + ' <' + (guest.guestEmail || '') + '>\n' + lines + '\nTotal: USD ' + total;
+  try {
+    emailjs.send('service_co6s9au', 'template_0uyyhcj', {
+      name: guest.guestName || 'Cliente del sitio',
+      email: guest.guestEmail || 'flavio@tupitour.com',
+      tour_name: 'Pago offline - menos de 30 dias',
+      message: body
+    });
+  } catch (e) { console.warn('Lead notice failed', e); }
+}
+function applyCartPaymentRule() {
+  var near = cartHasNearDate();
+  var card = document.getElementById('cartPayCard');
+  var notice = document.getElementById('cartCardNotice');
+  if (card) card.style.display = near ? 'none' : '';
+  if (notice) notice.style.display = near ? '' : 'none';
 }
 
 function setupGroupPick() {
   var wrap = document.getElementById('calGroupPick');
   var sel = document.getElementById('calGroupPickSel');
   var formField = document.getElementById('calGroup') ? document.getElementById('calGroup').parentNode : null;
+  var pp = PER_PERSON_PRICES[calTour];
   var gp = GROUP_PRICES[calTour];
-  if (wrap) wrap.style.display = gp ? '' : 'none';
-  if (formField) formField.style.display = gp ? 'none' : '';
-  if (!gp || !sel) return;
+  if (wrap) wrap.style.display = (pp || gp) ? '' : 'none';
+  if (formField) formField.style.display = (pp || gp) ? 'none' : '';
+  if ((!pp && !gp) || !sel) return;
   var cur = selectedGroupSize();
   sel.innerHTML = '';
   for (var g = 1; g <= 4; g++) {
     var op = document.createElement('option');
     op.value = String(g);
-    op.textContent = (g === 1 ? '1 persona' : g + ' personas') + ' — USD ' + gp[g - 1] + ' por grupo';
+    var who = (g === 1 ? '1 persona' : g + ' personas');
+    if (pp) {
+      op.textContent = who + ' — USD ' + pp[g - 1] + ' por persona (USD ' + (pp[g - 1] * g) + ' en total)';
+    } else {
+      op.textContent = who + ' — USD ' + gp[g - 1] + '  por grupo';
+    }
     if (g === cur) op.selected = true;
     sel.appendChild(op);
   }
@@ -3844,8 +3984,8 @@ var TOUR_CAROUSELS = {
       <button class="btn-checkout" style="background:var(--bg);color:var(--dark);border:1px solid var(--border);" onclick="continueShopping()">&#43; Agregar más tours</button>
     </div>
     <div id="checkoutOptions" style="display:none;margin-top:0.75rem;display:none;flex-direction:column;gap:0.5rem;">
-      <div style="font-size:0.72rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--light);margin-bottom:0.25rem;">Elige cómo pagar</div>
-      <button class="btn-checkout" onclick="checkout()">Pagar con tarjeta</button>
+      <div id="cartCardNotice" style="display:none;background:#FFF8E1;border:1px solid #F0DFA8;border-radius:2px;padding:0.75rem 0.85rem;font-size:0.76rem;line-height:1.55;color:#5a4a12;margin-bottom:0.35rem;"><strong style="display:block;margin-bottom:0.2rem;">El pago con tarjeta no está disponible para esta reserva</strong>Uno de los tours de tu carrito está a menos de 30 días, y para esas fechas no aceptamos tarjeta. Paga con Wise o Revolut abajo, o escríbenos para una transferencia bancaria internacional. Confirmamos en 24 horas.</div>      <div style="font-size:0.72rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--light);margin-bottom:0.25rem;">Elige cómo pagar</div>
+      <button class="btn-checkout" id="cartPayCard" onclick="checkout()">Pagar con tarjeta</button>
       <button class="btn-checkout" onclick="openWiseInfo()" style="background:#9FE870;color:#163300;">Pagar con Wise</button>
       <div id="wiseInfo" style="display:none;margin-top:0.5rem;padding:0.85rem;background:var(--bg);border:1px solid var(--border);border-radius:2px;">
         <div style="font-size:0.72rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--light);margin-bottom:0.4rem;">Wise</div>
@@ -3939,7 +4079,7 @@ var TOUR_CAROUSELS = {
         </div>
         <div id="calCancellationPolicy" style="display:none;margin-top:0.6rem;background:#F0EEE9;border-left:3px solid var(--yellow);padding:0.65rem 0.85rem;font-size:0.72rem;color:var(--mid);line-height:1.65;">
           <strong style="color:var(--dark);display:block;margin-bottom:0.2rem;">Política de cancelación</strong>
-          Dentro de 7 días desde la reserva: reembolso total. Después de 7 días: no reembolsable, pero convertible en crédito válido por 1 año.
+          Cancelación gratuita hasta 48 horas antes del tour, con reembolso total de todo lo que pagaste.
         </div>
       </div>
 
@@ -4157,6 +4297,7 @@ var TOUR_CAROUSELS = {
     <p>Where Tupi Tour charges a separate consultancy fee, this fee is non-refundable once the consultancy has been delivered, as it compensates for professional services already rendered. The scope of the consultancy for which the fee applies will be agreed in writing prior to payment.</p>
 
     <h3>5. Política de Cancelación y Reembolso</h3>
+    <p><strong>Cancelación gratuita hasta 48 horas antes del tour.</strong> En los tours operados por Tupi Tour, si cancelas hasta 48 horas antes del inicio te devolvemos todo lo que pagaste, en su totalidad.</p>
     <p><strong>5.1 Derecho de arrepentimiento.</strong> Nada de lo dispuesto en esta sección limita el derecho de arrepentimiento del consumidor previsto en el artículo 49 del Código de Defensa del Consumidor de Brasil (Ley n.º 8.078/1990), cuando sea aplicable. Cuando ese derecho se aplique, prevalece sobre cualquier disposición contraria de estos Términos o de la política de cualquier proveedor, incluida la condición de que los reembolsos dependan de que Tupi Tour recupere los importes de un proveedor.</p>
     <p><strong>Derecho de arrepentimiento</strong> Según el artículo 49 del Código de Defensa del Consumidor de Brasil (Ley n.º 8.078/1990), cuando el contrato se celebra fuera del establecimiento comercial, incluso en línea, el consumidor puede desistir del contrato dentro de los 7 días contados desde su firma o desde la recepción del servicio. Si ejerce este derecho, los valores pagados durante ese plazo se devuelven de inmediato, con actualización monetaria. Para ejercer este derecho, responde al correo de confirmación de tu reserva o escríbenos por WhatsApp.</p>
     <p><strong>5.2</strong> Cancellation and refund conditions for third-party travel services (accommodation, tours, activities) are governed exclusively by the policies of the relevant supplier. Tupi Tour will:</p>
@@ -4289,6 +4430,47 @@ document.getElementById('getInTouchModal').addEventListener('click',function(e){
 </script>
 <script src="/track.js" defer></script>
 <script src="/tt-chat-invite.js?v=20261129" defer></script>
+<script>
+// Deep link: /es/?tour=<slug> opens that tour panel.
+(function() {
+  var TOUR_SLUGS = {
+    "city-tour-rio":     "City Tour Rio",
+    "tijuca-forest":     "Tijuca Forest",
+    "favela-tour":       "Favela Tour \u2014 Rocinha",
+    "sunrise-tour":      "Sunrise Tour",
+    "airport-arrival":   "Airport Arrival Tour",
+    "airport-departure": "Airport Departure Tour",
+    "food-tour":         "Food Tour Rio",
+    "coast-to-coast":    "Coast to Coast",
+    "paragliding":       "Paragliding",
+    "rafting":           "Rafting",
+    "diving":            "Diving",
+    "outrigger-canoe":   "Hawaiian Outrigger Canoe",
+    "snorkeling-boat":   "Snorkeling Boat at Tijucas Islands",
+    "urban-trail":       "Hidden Urban Trail and Morro da Urca",
+    "pedra-bonita":      "Pedra Bonita",
+    "petropolis":        "Petr\u00f3polis",
+    "personalize":       "Personalize Your Tour in Rio"
+  };
+  function openFromURL() {
+    var params = new URLSearchParams(window.location.search);
+    var slug = params.get("tour");
+    if (!slug) return;
+    var tourName = TOUR_SLUGS[slug];
+    if (!tourName) return;
+    var toursSection = document.getElementById("tours");
+    if (toursSection) toursSection.scrollIntoView({ behavior: "smooth" });
+    setTimeout(function() {
+      if (typeof openTour === "function") openTour(tourName);
+    }, 400);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", openFromURL);
+  } else {
+    openFromURL();
+  }
+})();
+</script>
 </body>
 </html>
 
